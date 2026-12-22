@@ -201,12 +201,13 @@ summary{cursor:pointer;font-weight:600}details p{margin:10px 0 2px;color:#dbe3d6
 
 <section id="mau" class="hide"><div class="w"><div class="lm">
  <div>
-  <div class="hand" style="font-size:19px;color:#8a6d10">Quà tặng miễn phí</div><h2>Bộ thẻ 50 Classic Cocktails</h2>
-  <p id="lmdesc">File PDF 29 trang: 50 ly cocktail kinh điển với định lượng ml, cách pha, ly khuyến nghị và mẹo quầy bar. In ra dán ở quầy hoặc dùng để đào tạo nhân viên. Điền họ tên và email, Dave gửi file vào hộp thư của anh/chị ngay.</p>
+  <div class="hand" style="font-size:19px;color:#8a6d10">Quà tặng miễn phí</div><h2>Bộ thẻ công thức pha chế</h2>
+  <p id="lmdesc">Hai bộ thẻ PDF, mỗi bộ 50 công thức có định lượng, cách pha, ly khuyến nghị và mẹo quầy: <b>50 Classic Cocktails</b> cho quầy bar và <b>50 thức uống không cồn</b> (matcha, cà phê, trà, đá xay) cho quán cà phê, trà sữa. Chọn bộ anh/chị cần, điền họ tên và email, Dave gửi file vào hộp thư ngay.</p>
   <p class="fine">Dave chỉ dùng email này để gửi tài liệu và thỉnh thoảng báo khi có nội dung mới. Anh/chị có thể trả lời "dừng" bất cứ lúc nào.</p>
  </div>
  <div>
-  <label for="sn" style="margin-top:0">Họ tên</label><input id="sn" autocomplete="name">
+  <label for="sg" style="margin-top:0">Bộ thẻ muốn nhận</label><select id="sg"><option value="">Chọn một bộ</option><option value="ck">50 Classic Cocktails (có cồn)</option><option value="nc">50 thức uống không cồn</option></select>
+  <label for="sn">Họ tên</label><input id="sn" autocomplete="name">
   <label for="se">Email</label><input id="se" type="email" autocomplete="email" placeholder="ten@gmail.com">
   <label for="sp">Số điện thoại / Zalo <span class="opt">(không bắt buộc)</span></label><input id="sp" type="tel" autocomplete="tel" inputmode="tel">
   <div class="two">
@@ -360,7 +361,7 @@ function esc(s){var d=document.createElement('div');d.textContent=s;return d.inn
 function api(a,d,ok,fail){d=d||{};d.action=a;fetch(API,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j.ok)ok(j.data);else fail({message:j.message})}).catch(function(){fail({message:'Không kết nối được. Anh/chị kiểm tra mạng và thử lại.'})})}
 function init(d){D=d;$('prod').innerHTML='';
  if(d.launch)$('badge').innerHTML='<span class="badge">Giá ra mắt cho '+d.left+' đơn đầu tiên</span>';
- $('contact').textContent='Email: '+d.email+' · Zalo: '+d.zalo;show('mau',!!d.sample);var tv=findP('TV');if(tv)$('tvprice').textContent=vnd(tv.price);else show('tvbuy',false);if(location.hash==='#mau'||location.hash==='#tuvan')setTimeout(function(){var el=$(location.hash.slice(1));if(el)el.scrollIntoView()},300);
+ $('contact').textContent='Email: '+d.email+' · Zalo: '+d.zalo;show('mau',!!d.sample);(function(){var sg=$('sg'),have=(d.gifts||[]).map(function(x){return x.code});if(have.length){for(var i=sg.options.length-1;i>0;i--)if(have.indexOf(sg.options[i].value)<0)sg.remove(i)}var q=(location.search.match(/[?&]qua=(ck|nc)/)||[])[1];if(q&&have.indexOf(q)>=0)sg.value=q;if(sg.options.length===2)sg.selectedIndex=1})();var tv=findP('TV');if(tv)$('tvprice').textContent=vnd(tv.price);else show('tvbuy',false);if(location.hash==='#mau'||location.hash==='#tuvan')setTimeout(function(){var el=$(location.hash.slice(1));if(el)el.scrollIntoView()},300);
  var bs=document.querySelectorAll('#q button');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){pick(this.getAttribute('data-c'),true)};
  var st=document.querySelectorAll('.stop[data-go]');for(var k=0;k<st.length;k++)st[k].onclick=function(){pick(this.getAttribute('data-go'),true)};
  pick(PICK&&INFO[PICK]?PICK:'KT',!!PICK);}
@@ -384,7 +385,7 @@ function findP(c){for(var i=0;i<D.products.length;i++)if(D.products[i].code===c)
 function openForm(){show('order',true);$('order').scrollIntoView({behavior:'smooth',block:'center'});$('n').focus()}
 $('bbuy').onclick=function(){var p=findP(BAR);if(p){CUR=p;setForm(false);openForm()}};
 $('tvbuy').onclick=function(){var p=D&&findP('TV');if(!p)return;CUR=p;setForm(true);openForm()};
-$('sgo').onclick=function(){err('serr','');var b=this,n=$('sn').value.trim(),e=$('se').value.trim();if(n.length<2){err('serr','Anh/chị điền giúp họ tên.');$('sn').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){err('serr','Email chưa đúng, anh/chị kiểm tra lại giúp. File sẽ được gửi vào email này.');$('se').focus();return}b.disabled=true;b.textContent='Đang gửi...';api('sample',{name:n,email:e,phone:$('sp').value,role:$('sr').value,interest:$('si').value,city:$('sc').value,src:SRC},function(){b.textContent='Đã gửi, anh/chị kiểm tra email nhé'},function(x){b.disabled=false;b.textContent='Gửi bộ thẻ cho tôi';err('serr',(x&&x.message)||'Có lỗi, anh/chị thử lại giúp.')})};
+$('sgo').onclick=function(){err('serr','');var b=this,n=$('sn').value.trim(),e=$('se').value.trim(),gf=$('sg').value;if($('sg').options.length>2&&!gf){err('serr','Anh/chị chọn giúp bộ thẻ muốn nhận.');$('sg').focus();return}if(n.length<2){err('serr','Anh/chị điền giúp họ tên.');$('sn').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){err('serr','Email chưa đúng, anh/chị kiểm tra lại giúp. File sẽ được gửi vào email này.');$('se').focus();return}b.disabled=true;b.textContent='Đang gửi...';api('sample',{name:n,email:e,gift:gf||($('sg').options[1]||{}).value,phone:$('sp').value,role:$('sr').value,interest:$('si').value,city:$('sc').value,src:SRC},function(){b.textContent='Đã gửi, anh/chị kiểm tra email nhé'},function(x){b.disabled=false;b.textContent='Gửi bộ thẻ cho tôi';err('serr',(x&&x.message)||'Có lỗi, anh/chị thử lại giúp.')})};
 $('go').onclick=function(){if(!CUR)return;err('oerr','');var b=this;b.disabled=true;b.textContent='Đang tạo đơn…';
  api('order',{code:CUR.code,name:$('n').value,email:$('e').value,zalo:$('z').value,src:SRC},function(o){ORDER=o;$('pname').textContent=o.product;$('qr').src=o.qr;$('pbank').textContent=o.bank;$('pacc').textContent=o.acc;$('pan').textContent=o.accName;$('pamt').textContent=vnd(o.amount);$('pcode').textContent=o.code;$('demail').textContent=$('e').value.trim();
    show('main',false);show('bar',false);show('pay',true);window.scrollTo(0,0);TIMER=setInterval(poll,5000);},
