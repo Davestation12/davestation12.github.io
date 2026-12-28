@@ -143,28 +143,48 @@ fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:700;font-size:17p
 .gr{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(18px,3vw,36px);align-items:center;background:var(--paper);border:3px solid var(--g);border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:26px}.gr h3{font-size:22px}.gr p{margin-top:6px;font-size:15.5px}
 .seal{width:148px;height:148px;border-radius:50%;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 13px/1.3 'Be Vietnam Pro',Arial;box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 7px #fff}.seal b{font:800 38px/1 'Baloo 2',sans-serif}.gr .ask{grid-column:1/-1}
 @media(max-width:820px){.gr{grid-template-columns:minmax(0,1fr)}.seal{margin:0 auto}}
+
+/* phần đầu: khối tính lãi lỗ, rồi khối quà riêng */
+.hero{padding-top:clamp(24px,3.4vw,44px)}.htop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}.htop .ht{padding-bottom:26px}.htop .badge{margin-bottom:12px}.htop h1{max-width:none}.htop .lead{max-width:35em}.htop .peek{margin:0 40px 0 0}
+.board{display:grid;grid-template-columns:1.75fr 1fr;padding:0;overflow:clip}.kn{padding:22px 26px 24px}.kg{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:14px}.kg .sl{margin:0}.kg .sl label{font-size:15.5px;font-weight:600}.sl output{flex:none}
+.hd2{margin:0;font-size:14.5px;line-height:1.5;color:#c4d1c6}.hd2 b{color:var(--cream)}
+.board .res{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;margin:0;border:0;background:var(--g2);padding:24px 26px}.rv,.ra{width:100%}.ra .fine{margin-top:14px}.rv .flip{margin-bottom:12px}.res .flip b{font-size:62px;line-height:84px;width:54px;height:80px}.board .res strong{font-size:27px;margin-top:8px}.board .res .btn{width:100%;margin-top:6px;font-size:16px}
+.gift{background:var(--gold);color:var(--ink);padding:clamp(28px,4vw,44px) 0}.gfl{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,4vw,52px);align-items:center}.gift h2{font-size:clamp(27px,3.4vw,36px)}.gfc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gfc a{display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--g);border-radius:14px;padding:18px;text-decoration:none;box-shadow:0 5px 0 var(--g)}.gfc a:hover{background:#fff}.gfc a:active{transform:translateY(3px);box-shadow:0 2px 0 var(--g)}
+.gfc b{font:800 50px/1 'Baloo 2',sans-serif;color:var(--red)}.gfc strong{font-size:18px;line-height:1.3}.gfc small{font-size:14px;line-height:1.45;color:var(--mut);margin:4px 0 14px;flex:1}.gfc i{font-style:normal;font-weight:700;background:var(--g);color:#fff;border-radius:8px;padding:9px 12px;text-align:center;font-size:15px}
+@media(max-width:980px){.board{grid-template-columns:minmax(0,1fr)}.board .res{display:contents}.rv{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:14px;background:var(--g2);border-top:2px solid var(--gold);padding:12px 16px}.rv .flip{margin:0}.res .rv .flip b{font-size:38px;line-height:52px;width:34px;height:50px}.board .rv p{font-size:14px}.board .rv strong{font-size:19px;margin:0}.ra{background:var(--g2);padding:0 16px 20px}}
+@media(max-width:820px){.gfl{grid-template-columns:minmax(0,1fr)}.htop{gap:0}.htop .ht{padding-bottom:16px;grid-column:1/-1}.htop .peek{display:none}.kn{padding:18px 16px 20px}}
+@media(max-width:600px){.kg{grid-template-columns:minmax(0,1fr);gap:18px}}@media(max-width:480px){.gfc{gap:10px}.gfc a{padding:14px 12px}.gfc strong{font-size:16px}}
 </style></head><body>
 
 <div id="main">
 <nav class="nav" aria-label="Lộ trình trang"><div class="w"><a class="br" href="#top"><img src="pin.jpg" alt="">Dave's Station</a><div class="stops" id="stops"><i></i><a href="#top">Tính thử</a><a href="#ro">Chỗ rò</a><a href="#chon">Bộ công cụ</a><a href="#ve">Giá vé</a></div></div></nav>
 
-<section class="hero" id="top"><div class="w hg">
- <div class="ht">
+<section class="hero" id="top"><div class="w">
+ <div class="htop"><div class="ht">
   <div id="badge"></div>
   <h1>Quán đông khách vẫn có thể lỗ.</h1>
-  <p class="lead">Kéo bốn con số của quán mình trên bảng này. Anh/chị sẽ thấy mỗi ngày cần bao nhiêu khách để hòa vốn, và quán đang đứng ở bên nào.</p>
-  <a class="btn" id="gbtn" href="#mau">Nhận 50 công thức pha chế miễn phí</a>
+  <p class="lead">Kéo bốn nút vàng theo số của quán mình. Kết quả hiện ngay: mỗi ngày cần bao nhiêu khách để hòa vốn, và quán đang lãi hay lỗ.</p>
+ </div><div class="peek"><img src="mascot.png" width="286" height="560" alt="Mascot Dave's Station"></div></div>
+ <div class="board"><div class="kn"><h2>Quán đang lãi hay lỗ?</h2>
+  <div class="kg">
+   <div class="sl"><label for="k1">Chi phí cố định/tháng <output id="o1"></output></label><input type="range" id="k1" min="20000000" max="500000000" step="5000000" value="140000000" aria-describedby="h1"><p class="hd2" id="h1"><b>Cách lấy số:</b> cộng tiền thuê, lương cố định, điện nước. Đây là những khoản vắng khách vẫn phải trả.</p></div>
+   <div class="sl"><label for="k2">Mỗi khách chi trung bình <output id="o2"></output></label><input type="range" id="k2" min="20000" max="600000" step="5000" value="150000" aria-describedby="h2"><p class="hd2" id="h2"><b>Cách lấy số:</b> lấy doanh thu một ngày chia cho số khách ngày đó. Ví dụ 6.750.000 đ chia 45 khách là 150.000 đ.</p></div>
+   <div class="sl"><label for="k3">Chi phí biến đổi trên doanh thu <output id="o3"></output></label><input type="range" id="k3" min="15" max="75" step="1" value="41" aria-describedby="h3"><p class="hd2" id="h3"><b>Cách lấy số:</b> bán 100.000 đ mà tốn 41.000 đ nguyên liệu, bao bì, phí thanh toán, lương theo giờ thì kéo tới 41%.</p></div>
+   <div class="sl"><label for="k4">Khách hiện có mỗi ngày <output id="o4"></output></label><input type="range" id="k4" min="5" max="400" step="1" value="45" aria-describedby="h4"><p class="hd2" id="h4"><b>Cách lấy số:</b> cộng số khách của 7 ngày gần nhất rồi chia 7. Tính cả những ngày vắng.</p></div>
+  </div></div>
+  <div class="res"><div class="rv" aria-live="polite"><div class="flip" id="flip"></div><p>khách mỗi ngày để hòa vốn<strong id="pl"></strong></p></div><div class="ra"><a class="btn" href="#ro">Xem tiền hay rò ở đâu</a><p class="fine" style="color:#c4d1c6">Số có sẵn là ví dụ. Tính theo 30 ngày mở cửa mỗi tháng.</p></div></div>
  </div>
- <div><div class="peek"><img src="mascot.png" width="286" height="560" alt="Mascot Dave's Station"></div>
- <div class="board"><h2>Quán đang lãi hay lỗ?</h2>
-  <div class="sl"><label for="k1">Chi phí cố định mỗi tháng <output id="o1"></output></label><input type="range" id="k1" min="20000000" max="500000000" step="5000000" value="140000000"></div>
-  <div class="sl"><label for="k2">Mỗi khách chi trung bình <output id="o2"></output></label><input type="range" id="k2" min="20000" max="600000" step="5000" value="150000"></div>
-  <div class="sl"><label for="k3">Chi phí biến đổi trên doanh thu <output id="o3"></output></label><input type="range" id="k3" min="15" max="75" step="1" value="41"></div>
-  <div class="sl"><label for="k4">Khách hiện có mỗi ngày <output id="o4"></output></label><input type="range" id="k4" min="5" max="400" step="1" value="45"></div>
-  <div class="res" aria-live="polite"><div class="flip" id="flip"></div><p>khách mỗi ngày để hòa vốn<strong id="pl"></strong></p></div>
-  <p class="fine" style="color:#c4d1c6">Số có sẵn là ví dụ. Tính theo 30 ngày mở cửa. Chi phí cố định gồm tiền thuê, lương cố định, điện nước. Chi phí biến đổi gồm nguyên liệu, bao bì, phí thanh toán, lương theo giờ.</p>
- </div></div>
 </div><div class="btm"></div><div class="rails"></div></section>
+
+<section class="gift" id="gbtn"><div class="w gfl">
+ <div><h2>Quà cho người pha chế: 50 công thức miễn phí</h2>
+  <p>Chọn một bộ thẻ PDF, trả lời vài câu về quán, Dave gửi vào email. Mỗi thẻ có định lượng, cách pha, ly khuyến nghị và mẹo quầy.</p></div>
+ <div class="gfc">
+  <a href="#mau" data-gift="ck"><b>50</b><strong>Classic Cocktails</strong><small>Negroni, Dry Martini, Daiquiri, Mojito</small><i>Nhận bộ này</i></a>
+  <a href="#mau" data-gift="nc"><b>50</b><strong>Thức uống không cồn</strong><small>Cà phê muối, matcha, trà trái cây, trà sữa</small><i>Nhận bộ này</i></a>
+ </div>
+</div></section>
 
 <section class="light" id="hoi"><div class="w">
  <h2>Anh/chị có đang tự hỏi một trong những câu này?</h2>
@@ -425,7 +445,7 @@ $('svq').innerHTML=SV.map(function(q){return '<fieldset id="q-'+q[0]+'"'+(q[0]==
 function sv(n){var e=document.querySelector('#svf input[name='+n+']:checked');return e?e.value:''}
 function setGift(g){var e=document.querySelector('#svf input[name=g][value='+g+']');if(!e||e.disabled)return;e.checked=true;$('sg').value=g;recipe(g)}
 function recipe(g){var c=RC[g];$('rc').innerHTML='<p style="margin:0">Xem trước một thẻ trong bộ</p><h3>'+c[0]+'</h3><table>'+c[1].map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('')+'</table><p class="tip"><b>Mẹo của Dave:</b> '+c[2]+'</p>'}
-function giftSync(){var have=[].map.call($('sg').options,function(o){return o.value});document.querySelectorAll('#svf input[name=g]').forEach(function(e){if(have.indexOf(e.value)<0){e.disabled=true;e.parentNode.className='hide'}});if($('sg').value){GT=true;setGift($('sg').value)}}
+function giftSync(){var have=[].map.call($('sg').options,function(o){return o.value});document.querySelectorAll('#svf input[name=g]').forEach(function(e){if(have.indexOf(e.value)<0){e.disabled=true;e.parentNode.className='hide';document.querySelector('[data-gift='+e.value+']').className='hide'}});if($('sg').value){GT=true;setGift($('sg').value)}}
 $('svf').addEventListener('change',function(ev){var n=ev.target.name,v=ev.target.value;if(n==='g'){GT=true;setGift(v)}if(n==='mh'&&!GT){if(v==='Bar')setGift('ck');if(v==='Cà phê, trà sữa')setGift('nc')}if(n==='ai')show('q-kh',v==='Chủ quán'||v==='Quản lý')});
 recipe('nc');
 $('sgo').onclick=function(){err('serr','');var b=this,n=$('sn').value.trim(),e=$('se').value.trim(),g=sv('g'),miss=[['ai','q-ai'],['mh','q-mh'],['dau','q-dau'],['g','svg']].filter(function(x){return !sv(x[0])})[0];
@@ -446,6 +466,7 @@ function calc(){var f=+$('k1').value,s=+$('k2').value,v=+$('k3').value,c=+$('k4'
  var R=[['Các con số hiện tại',k,''],['Chi phí cố định tăng 10%',need(f*1.1,s,v),'up'],['Chi phí biến đổi giảm 3 điểm %',need(f,s,v-3),'dn'],['Mỗi khách chi thêm 10.000 đ',need(f,s+10000,v),'dn']],mx=Math.max.apply(0,R.map(function(r){return r[1]}));
  $('bars').innerHTML=R.map(function(r){return '<div class="'+r[2]+'"><span>'+r[0]+'<b>'+r[1].toLocaleString('vi-VN')+' khách/ngày</b></span><u style="width:'+(r[1]/mx*100)+'%"></u></div>'}).join('')}
 ['k1','k2','k3','k4'].forEach(function(i){$(i).oninput=calc});calc();
+document.querySelectorAll('[data-gift]').forEach(function(a){a.addEventListener('click',function(){GT=true;setGift(this.getAttribute('data-gift'))})});
 /* câu hỏi của khách: mở đúng bộ hoặc đúng câu trả lời */
 document.querySelectorAll('[data-kit]').forEach(function(a){a.addEventListener('click',function(){if(D)pick(this.getAttribute('data-kit'),false)})});
 document.querySelector('[href="#excel"]').addEventListener('click',function(){$('excel').open=true});
