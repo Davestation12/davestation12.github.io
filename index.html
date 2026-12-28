@@ -159,10 +159,14 @@ fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:700;font-size:17p
 /* phần chọn bộ: khung "tôi được gì" đánh số */
 .shot:before{content:none}.si{display:block;position:relative}.si:after{content:"Bấm để phóng to";position:absolute;right:8px;bottom:8px;background:var(--g);color:#fff;font-size:13px;font-weight:600;border-radius:6px;padding:4px 9px;pointer-events:none}
 .tabs button.on:hover{background:var(--gold2)}.board .res .btn.lai{background:#b6e3b0;box-shadow:0 5px 0 #4f8a5a}.board .res .btn.lai:hover{background:#cdeec8}
-.pg{align-items:start}.duoc{background:#fff;border:3px solid var(--g);border-radius:16px;overflow:hidden}.pg .duoc h4{background:var(--g);color:var(--gold2);font:800 23px/1.2 'Baloo 2',sans-serif;margin:0;padding:13px 20px 10px}
-.duoc ol{list-style:none;counter-reset:d;margin:0;padding:6px 20px 10px}.duoc li{counter-increment:d;display:flex;gap:14px;align-items:flex-start;padding:11px 0;font-weight:500}.duoc li+li{border-top:1px solid var(--line)}.duoc li:before{content:counter(d);flex:none;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.pg{align-items:stretch;gap:20px;grid-template-columns:1.15fr 1fr}.duoc,.tep{border-radius:18px;padding:24px 26px 18px;display:flex;flex-direction:column}.pg .duoc h4,.pg .tep h4{font:800 24px/1.2 'Baloo 2',sans-serif;margin:0 0 10px}
+.duoc ol,.tep ol{list-style:none;margin:0;padding:0;flex:1;display:grid;align-content:stretch}.duoc li,.tep li{display:flex;align-items:center}
+.duoc{background:#fbe6a2;border:3px solid var(--gold)}.duoc ol{counter-reset:d}.duoc li{counter-increment:d;gap:16px;padding:9px 0;font-weight:600;line-height:1.45}.duoc li+li{border-top:2px dotted #c9a53a}.duoc li:before{content:counter(d);flex:none;width:30px;text-align:center;font:800 40px/1 'Baloo 2',sans-serif;color:var(--red);padding-top:5px}
+.tep{background:var(--g);color:var(--cream);border:3px solid var(--g)}.pg .tep h4{color:var(--gold2);display:flex;justify-content:space-between;align-items:center;gap:12px}.tep h4 span{flex:none;background:var(--gold);color:#1d2a14;font:700 15px/1.2 'Be Vietnam Pro',Arial,sans-serif;border-radius:8px;padding:7px 12px}
+.tep ol{counter-reset:t}.tep li{counter-increment:t;gap:14px;padding:8px 0;font-size:16px;font-weight:500;line-height:1.4}.tep li+li{border-top:1px solid #35574a}.tep li:before{content:counter(t,decimal-leading-zero);flex:none;width:26px;color:var(--gold);font-weight:700}
+@media(max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}.duoc,.tep{padding:20px 18px 14px}}
 /* ba chỗ rò: chữ mô tả màu đỏ, câu kết màu xanh để tách khỏi tiêu đề */
-.leak p{color:var(--red);font-weight:600;font-size:17px}#ro .next{color:#256b45;font-size:25px}
+.leak ul{flex:1;list-style:none;margin:12px 0 0;padding:0;color:var(--red);font-weight:600;font-size:17px;line-height:1.45}.leak li{position:relative;padding:7px 0 7px 24px}.leak li:before{content:"";position:absolute;left:0;top:18px;width:13px;height:3px;border-radius:2px;background:var(--red)}#ro .next{color:#256b45;font-size:25px}
 </style></head><body>
 
 <div id="main">
@@ -238,9 +242,9 @@ fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:700;font-size:17p
 <section class="light" id="ro" style="padding-top:0"><div class="w">
  <h2>Đông khách mà tiền đi đâu? Thường là ba chỗ này</h2>
  <div class="leaks">
-  <div class="leak"><h3>Trước ngày mở cửa</h3><p>Ký hợp đồng thuê khi chưa biết mỗi ngày cần bao nhiêu khách để hòa vốn. Đến khi biết thì tiền cọc và tiền sửa quán đã chi xong.</p><button class="stop" data-go="KT">Làm sao tính trước khi ký?</button></div>
-  <div class="leak"><h3>Trong từng ly, từng món</h3><p>Doanh thu vẫn đều nhưng cuối tháng không còn bao nhiêu. Tiền rò qua giá vốn, hao hụt quầy bar và giờ công, mỗi chỗ một ít.</p><button class="stop" data-go="CP">Làm sao biết rò ở món nào?</button></div>
-  <div class="leak"><h3>Trong ca không có chủ</h3><p>Chủ quán vắng mặt là ca chạy khác đi. Nhân viên mới học theo người cũ. Mỗi người làm một kiểu, và khách nhận ra ngay.</p><button class="stop" data-go="VH">Làm sao để ca nào cũng như nhau?</button></div>
+  <div class="leak"><h3>Trước ngày mở cửa</h3><ul><li>Ký hợp đồng thuê khi chưa biết số khách hòa vốn.</li><li>Đến khi biết, tiền cọc đã chi xong.</li><li>Tiền sửa quán cũng đã chi xong.</li></ul><button class="stop" data-go="KT">Làm sao tính trước khi ký?</button></div>
+  <div class="leak"><h3>Trong từng ly, từng món</h3><ul><li>Doanh thu vẫn đều.</li><li>Cuối tháng không còn bao nhiêu.</li><li>Tiền rò qua giá vốn, hao hụt quầy bar và giờ công, mỗi chỗ một ít.</li></ul><button class="stop" data-go="CP">Làm sao biết rò ở món nào?</button></div>
+  <div class="leak"><h3>Trong ca không có chủ</h3><ul><li>Chủ quán vắng mặt là ca chạy khác đi.</li><li>Nhân viên mới học theo người cũ, mỗi người làm một kiểu.</li><li>Khách nhận ra ngay.</li></ul><button class="stop" data-go="VH">Làm sao để ca nào cũng như nhau?</button></div>
  </div>
  <p class="next">Cả ba chỗ đều bịt được bằng một cách: viết quy trình ra giấy và đo bằng con số. Việc khó là dựng được bộ biểu mẫu đủ dùng.</p>
  <a class="ask nx" href="#khac"><small>Câu hỏi tiếp theo</small>Có bộ biểu mẫu rồi thì quán khác đi thế nào?</a>
@@ -427,7 +431,7 @@ function pick(c,scroll){var p=null;for(var i=0;i<D.products.length;i++)if(D.prod
  $('prod').innerHTML='<div class="panel"><h3 class="t">'+esc(p.name)+'</h3><p class="who">Dành cho: '+esc(p.who)+'</p><ul class="kq">'+ASK[c].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="goal">'+esc(I.goal)+'</p>'+
   '<div class="shots">'+I.shots.map(function(s){var m=DIM[s[0]];return '<figure class="shot"><span class="si"><img src="'+s[0]+'" width="'+m[0]+'" height="'+m[1]+'" alt="'+esc(s[1])+'"></span><figcaption>'+esc(s[1])+'</figcaption></figure>'}).join('')+'</div>'+
   '<div class="pg"><div class="duoc"><h4>Bộ này, tôi được gì?</h4><ol>'+I.ben.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'+
-  '<div><h4>Trong bộ có những file nào?</h4><ol class="files">'+I.files.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div></div>'+
+  '<div class="tep"><h4>Trong bộ có những file nào?<span>'+(c==='G3'?35:I.files.length)+' file</span></h4><ol>'+I.files.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div></div>'+
   '<p class="who" style="margin-top:22px;max-width:46em">'+esc(I.why)+'</p>'+
   '<div class="buy">'+priceHtml(p,'Thanh toán một lần. Không ưng, hoàn 100% trong 7 ngày.')+'<button class="btn" id="buy">Mua '+esc(p.name)+'</button></div></div>';
  $('buy').onclick=function(){CUR=p;setForm(false);openForm()};BAR=c;$('bname').textContent=p.name;$('bprice').textContent=vnd(p.price);$('bold').textContent=p.price<p.list?vnd(p.list):'';onScroll();
