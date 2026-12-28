@@ -167,6 +167,16 @@ fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:700;font-size:17p
 @media(max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}.duoc,.tep{padding:20px 18px 14px}}
 /* ba chỗ rò: chữ mô tả màu đỏ, câu kết màu xanh để tách khỏi tiêu đề */
 .leak ul{flex:1;list-style:none;margin:12px 0 0;padding:0;color:var(--red);font-weight:600;font-size:17px;line-height:1.45}.leak li{position:relative;padding:7px 0 7px 24px}.leak li:before{content:"";position:absolute;left:0;top:18px;width:13px;height:3px;border-radius:2px;background:var(--red)}#ro .next{color:#256b45;font-size:25px}
+
+/* hộp quà chuyển động */
+.gfl{grid-template-columns:auto 1fr 1.25fr;gap:clamp(18px,2.6vw,34px)}.gbox{width:170px;display:block;overflow:visible}.gbox text{font:800 34px 'Baloo 2',sans-serif;fill:var(--red);text-anchor:middle}
+.gbox .hop{transform-origin:80px 176px;animation:hop 4.5s infinite}.gbox .nap{transform:rotate(30deg);transform-origin:146px 112px;animation:nap 4.5s infinite}.gbox .free{transform:translateY(-92px) rotate(-6deg);transform-origin:80px 144px;animation:free 4.5s infinite}.gbox .sao{transform-origin:80px 60px;animation:sao 4.5s infinite}
+@keyframes hop{0%,16%,100%{transform:none}3%,9%{transform:rotate(-4deg)}6%,12%{transform:rotate(4deg)}19%{transform:scale(1.05,.93)}24%{transform:none}}
+@keyframes nap{0%,18%,94%,100%{transform:none}25%{transform:rotate(38deg)}30%,86%{transform:rotate(30deg)}}
+@keyframes free{0%,19%{transform:scale(.8)}30%{transform:translateY(-104px) rotate(-6deg) scale(1.16)}36%,52%,68%{transform:translateY(-92px) rotate(-6deg)}44%,60%{transform:translateY(-96px) rotate(5deg) scale(1.06)}80%{transform:translateY(-92px) rotate(-6deg)}90%,100%{transform:scale(.8)}}
+@keyframes sao{0%,24%,84%,100%{opacity:0;transform:scale(.4)}34%,74%{opacity:1;transform:none}54%{opacity:1;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.gbox *{animation:none!important}}
+@media(max-width:1000px){.gfl{grid-template-columns:auto 1fr}.gfc{grid-column:1/-1}}@media(max-width:480px){.gfl{gap:16px 14px}.gbox{width:112px}.gift h2{font-size:23px}.gfl p{grid-column:1/-1}}
 </style></head><body>
 
 <div id="main">
@@ -190,6 +200,12 @@ fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:700;font-size:17p
 </div><div class="btm"></div><div class="rails"></div></section>
 
 <section class="gift" id="gbtn"><div class="w gfl">
+ <svg class="gbox" viewBox="0 0 160 180" role="img" aria-label="Hộp quà miễn phí"><g class="hop" stroke="#143126" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <g class="sao" fill="none" stroke="#b3321d"><path d="M16 30 6 20M80 6V-8M144 30l10-10M8 62H-6M152 62h14"/></g>
+  <g class="nap"><path d="M80 90C60 62 36 66 42 80c4 9 24 10 38 10 14 0 34-1 38-10 6-14-18-18-38 10z" fill="#fffaf0"/><rect x="12" y="88" width="136" height="24" rx="5" fill="#c8402a"/><path d="M68 88h24v24H68z" fill="#fffaf0"/></g>
+  <g class="free"><rect x="26" y="120" width="108" height="48" rx="12" fill="#fffaf0"/><text x="80" y="156" stroke="none">FREE</text></g>
+  <path d="M20 112h120v58a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#b3321d"/><path d="M68 112h24v64H68z" fill="#fffaf0"/>
+ </g></svg>
  <div><h2>Quà cho người pha chế: 50 công thức miễn phí</h2>
   <p>Chọn một bộ thẻ PDF, trả lời vài câu về quán, Dave gửi vào email. Mỗi thẻ có định lượng, cách pha, ly khuyến nghị và mẹo quầy.</p></div>
  <div class="gfc">
