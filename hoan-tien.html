@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góp ý và hoàn tiền - Dave's Station</title>
+<meta name="description" content="Nói cho Dave biết điều anh/chị chưa ưng ở bộ công cụ hoặc buổi tư vấn, và gửi yêu cầu hoàn tiền.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#143126;--g3:#0c2119;--cream:#f7efd9;--paper:#fffaf0;--ink:#1c2a22;--mut:#4f5e54;--gold:#e7bd3f;--red:#b3321d}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:16.5px/1.6 'Be Vietnam Pro',Arial,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2{font-family:'Baloo 2','Be Vietnam Pro',sans-serif;font-weight:800;line-height:1.14;margin:0;text-wrap:balance}h1{font-size:clamp(32px,6vw,46px)}h2{font-size:26px}p{margin:12px 0 0}
+header{background:var(--g3);color:var(--cream);border-bottom:2px solid var(--gold);padding:14px 20px 40px}.in{max-width:720px;margin:0 auto}.br{display:inline-flex;align-items:center;gap:10px;min-height:46px;color:inherit;font:800 20px 'Baloo 2',sans-serif;text-decoration:none;border:2px solid #6d8f7f;border-radius:10px;padding:3px 14px 3px 5px;margin-bottom:28px}.br img{width:36px;height:36px;border-radius:7px}
+main{padding:28px 20px 70px}.box{background:var(--paper);border:3px solid var(--g);border-radius:18px;padding:clamp(20px,4vw,34px)}
+.dk{margin:0 0 22px;padding:14px 18px;background:#fdf1cb;border-radius:12px;font-size:15.5px}
+fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;font-size:18px;padding:0;margin-bottom:9px}.ch{display:flex;flex-wrap:wrap;gap:9px}.ch label{position:relative;margin:0}
+.ch input{position:absolute;opacity:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}.ch span{display:flex;align-items:center;min-height:46px;padding:8px 15px;border:2px solid var(--g);border-radius:10px;background:#fff;font-weight:600;font-size:15.5px;line-height:1.3}
+.ch input:hover+span{background:#fdf1cb}.ch input:checked+span{background:var(--g);color:#fff}.ch input[type=checkbox]:checked+span:before{content:"✓";margin-right:7px}.ch input:focus-visible+span{outline:3px solid #f08a5d;outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}.opt{font-weight:400;color:var(--mut);font-size:14px}input,textarea{font:inherit;width:100%;min-height:50px;padding:11px 13px;border:1.5px solid #a89f82;border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:110px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.btn{width:100%;min-height:54px;font:700 17px 'Be Vietnam Pro',Arial;background:var(--gold);color:#1d2a14;border:2px solid var(--g3);border-radius:12px;box-shadow:0 5px 0 #a9851a;cursor:pointer;margin-top:20px}.btn[disabled]{opacity:.6}
+.err{color:#a3261c;font-weight:600;margin-top:14px}.hide{display:none!important}.fine{font-size:14px;color:var(--mut)}:focus-visible{outline:3px solid #f08a5d;outline-offset:2px}@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in"><a class="br" href="./"><img src="pin.jpg" alt="">Về trang Dave's Station</a><h1>Điều gì khiến anh/chị chưa ưng?</h1><p>Anh/chị cứ nói thẳng. Dave đọc từng góp ý, và hoàn đủ tiền theo đúng cam kết.</p></div></header>
+<main><div class="in box"><div id="f">
+ <fieldset id="q-sp"><legend>Anh/chị đã mua gì?</legend><div class="ch"><label><input type="radio" name="sp" value="bo"><span>Bộ công cụ</span></label><label><input type="radio" name="sp" value="tv"><span>Buổi tư vấn 1 kèm 1</span></label></div></fieldset>
+ <fieldset id="q-want"><legend>Anh/chị muốn Dave làm gì?</legend><div class="ch"><label><input type="radio" name="want" value="hoan"><span>Hoàn tiền cho tôi</span></label><label><input type="radio" name="want" value="gopy"><span>Chỉ góp ý để Dave sửa</span></label></div></fieldset>
+ <p class="dk hide" id="dk"></p>
+ <fieldset id="q-pt" class="hide"><legend>Chưa ưng ở những điểm nào? <span class="opt" id="ptn"></span></legend><div class="ch" id="pt"></div></fieldset>
+ <label for="d">Kể thêm cho Dave, ví dụ file nào, bước nào <span class="opt">(không bắt buộc)</span></label><textarea id="d" maxlength="1500"></textarea>
+ <div class="two"><div><label for="c">Mã đơn</label><input id="c" placeholder="DS123456" autocapitalize="characters" autocomplete="off"></div><div><label for="e">Email đã dùng khi mua</label><input id="e" type="email" autocomplete="email" placeholder="ten@gmail.com"></div></div>
+ <p class="fine">Mã đơn là chữ DS và 6 số, nằm trong nội dung chuyển khoản lúc anh/chị thanh toán.</p>
+ <div id="tk" class="hide"><label for="b">Ngân hàng nhận tiền hoàn</label><input id="b" autocomplete="off"><div class="two"><div><label for="a">Số tài khoản</label><input id="a" inputmode="numeric" autocomplete="off"></div><div><label for="n">Tên chủ tài khoản</label><input id="n" autocomplete="off"></div></div><p class="fine">Dave chỉ dùng thông tin này để chuyển lại tiền. Dave không bao giờ hỏi mật khẩu hay mã OTP.</p></div>
+ <div id="er" class="err hide" role="alert"></div><button class="btn" id="go">Gửi cho Dave</button>
+</div><div id="ok" class="hide" tabindex="-1"><h2>Dave đã nhận được</h2><p id="okm"></p></div></div></main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxxjgHYNLu_KVcPC9buYeGDnvcLTNtfS-NCSf-cOTAt6duE2kmWb10NvE5U2_RyHQDK/exec';
+var PT={bo:['Không hợp với quán tôi','Khó dùng, khó hiểu','Công thức hoặc số liệu sai','Thiếu thứ tôi cần','Khác với mô tả trên trang','Không mở được file'],tv:['Chưa trúng vấn đề của quán','Lời khuyên khó áp dụng','Thời gian chưa đủ','Hẹn giờ không thuận tiện','Khác với mô tả trên trang']};
+var DK={bo:'Trong 7 ngày từ lúc thanh toán, Dave hoàn đủ số tiền đã trả, chuyển khoản trong 3 ngày làm việc từ lúc nhận form này. Sau khi hoàn, quyền mở thư mục file được đóng lại.',tv:'Anh/chị báo ngay trong buổi hoặc trong ngày tư vấn, Dave hoàn đủ tiền ngay trong ngày. Không cần nêu lý do, nhưng góp ý sẽ giúp Dave làm tốt hơn.'};
+function $(i){return document.getElementById(i)}function show(i,o){$(i).classList[o?'remove':'add']('hide')}
+function v(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:''}
+function err(m,i){$('er').textContent=m||'';show('er',!!m);if(i){$(i).scrollIntoView({block:'center'});var f=$(i).matches('input,textarea')?$(i):$(i).querySelector('input');if(f)f.focus({preventScroll:true})}}
+function draw(ev){var s=v('sp'),w=v('want');if(s&&ev!=='want'){$('pt').innerHTML=PT[s].map(function(x){return '<label><input type="checkbox" name="pt" value="'+x+'"><span>'+x+'</span></label>'}).join('')}
+ show('q-pt',!!s);$('ptn').textContent=s==='tv'&&w==='hoan'?'(không bắt buộc)':'(chọn được nhiều điểm)';show('dk',!!s&&w==='hoan');if(s)$('dk').textContent=DK[s];show('tk',w==='hoan')}
+document.querySelectorAll('[name=sp],[name=want]').forEach(function(x){x.onchange=function(){draw(this.name)}});
+var Q=new URLSearchParams(location.search);if(/^DS\d{6}$/i.test(Q.get('ma')||''))$('c').value=Q.get('ma').toUpperCase();if(Q.get('sp')==='tv'){document.querySelector('[value=tv]').checked=true;draw()}
+$('go').onclick=function(){err();var b=this,s=v('sp'),w=v('want'),p=[].map.call(document.querySelectorAll('[name=pt]:checked'),function(x){return x.value}),d=$('d').value.trim(),e=$('e').value.trim();
+ if(!s)return err('Anh/chị chọn giúp sản phẩm đã mua.','q-sp');if(!w)return err('Anh/chị chọn giúp điều muốn Dave làm.','q-want');
+ if(!p.length&&!d&&!(s==='tv'&&w==='hoan'))return err('Anh/chị chọn giúp ít nhất một điểm chưa ưng.','q-pt');
+ if(!/DS\d{6}/i.test($('c').value))return err('Mã đơn gồm chữ DS và 6 số, ví dụ DS123456.','c');if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e))return err('Email chưa đúng, anh/chị kiểm tra lại giúp.','e');
+ if(w==='hoan'){if(!$('b').value.trim())return err('Anh/chị điền giúp ngân hàng.','b');if($('a').value.replace(/\W/g,'').length<6)return err('Anh/chị kiểm tra lại số tài khoản.','a');if($('n').value.trim().length<2)return err('Anh/chị điền giúp tên chủ tài khoản.','n')}
+ b.disabled=true;b.textContent='Đang gửi…';var no=function(m){b.disabled=false;b.textContent='Gửi cho Dave';err(m)};
+ fetch(API,{method:'POST',body:JSON.stringify({action:'refund',code:$('c').value,email:e,want:w,points:p,detail:d,bank:w==='hoan'?$('b').value:'',acc:w==='hoan'?$('a').value:'',accName:w==='hoan'?$('n').value:''})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)return no(j.message||'Có lỗi, anh/chị thử lại giúp.');
+  $('okm').textContent=w==='hoan'?(s==='tv'?'Dave sẽ liên hệ và hoàn tiền buổi tư vấn theo cam kết.':'Dave sẽ kiểm tra đơn và hoàn tiền theo cam kết.')+' Anh/chị cũng nhận được một email xác nhận.':'Cảm ơn anh/chị. Dave sẽ đọc và dùng góp ý này để sửa cho tốt hơn.';show('f',false);show('ok',true);$('ok').focus();window.scrollTo(0,0)}).catch(function(){no('Không kết nối được. Anh/chị kiểm tra mạng và thử lại, hoặc nhắn Zalo 0903 027 872.')})};
+</script></body></html>
